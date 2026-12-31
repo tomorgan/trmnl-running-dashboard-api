@@ -10,6 +10,7 @@ from datetime import datetime
 
 from strava_client import StravaClient
 from weather_client import WeatherClient
+from plan_store import load_weekly_plan, save_weekly_plan, validate_weekly_plan
 from quotes import get_daily_quote
 from utils import (
     get_week_start,
@@ -29,6 +30,17 @@ app = func.FunctionApp()
 logger = logging.getLogger(__name__)
 
 
+def get_current_weekly_plan():
+    """Return the last posted plan, or the WEEKLY_PLAN setting if there isn't a usable one."""
+    try:
+        plan = load_weekly_plan()
+        if plan is not None:
+            return plan
+    except Exception as e:
+        logger.error(f'Could not load saved weekly plan, using WEEKLY_PLAN setting: {e}')
+    return get_weekly_plan(os.getenv('WEEKLY_PLAN'))
+
+
 @app.route(route="running-data", methods=["GET"], auth_level=func.AuthLevel.FUNCTION)
 def get_running_data(req: func.HttpRequest) -> func.HttpResponse:
     """
@@ -44,7 +56,6 @@ def get_running_data(req: func.HttpRequest) -> func.HttpResponse:
         event_name = os.getenv('NEXT_EVENT_NAME', 'Next Running Event')
         event_date = os.getenv('NEXT_EVENT_DATE')
         training_schedule = os.getenv('TRAINING_SCHEDULE')
-        weekly_plan_json = os.getenv('WEEKLY_PLAN')
         
         if not event_date:
             logger.error('NEXT_EVENT_DATE environment variable not set')
@@ -59,7 +70,7 @@ def get_running_data(req: func.HttpRequest) -> func.HttpResponse:
         week_label = generate_week_label()
         weeks_until_event = calculate_weeks_until_event(event_date)
         target_miles = get_weekly_target(weeks_until_event, training_schedule)
-        weekly_plan = get_weekly_plan(weekly_plan_json)
+        weekly_plan = get_current_weekly_plan()
         
         logger.info(f'Week: {week_label}, Weeks until event: {weeks_until_event}, Target: {target_miles} miles')
         
@@ -190,6 +201,55 @@ def get_running_data(req: func.HttpRequest) -> func.HttpResponse:
             status_code=500,
             mimetype='application/json'
         )
+
+
+@app.route(route="weekly-plan", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
+def update_weekly_plan(req: func.HttpRequest) -> func.HttpResponse:
+    """
+    HTTP trigger function that replaces the weekly training plan.
+    
+    Body:
+        JSON array of seven {"day", "workout"} objects, Monday to Sunday
+    
+    Returns:
+        JSON response with the saved plan, or an error and the old plan is kept
+    """
+    logger.info('Weekly plan update received')
+    
+    try:
+        plan = json.loads(req.get_body())
+    except ValueError:
+        return func.HttpResponse(
+            json.dumps({'error': 'The request body must be valid JSON'}),
+            status_code=400,
+            mimetype='application/json'
+        )
+    
+    try:
+        plan = validate_weekly_plan(plan)
+    except ValueError as e:
+        return func.HttpResponse(
+            json.dumps({'error': str(e)}),
+            status_code=400,
+            mimetype='application/json'
+        )
+    
+    try:
+        save_weekly_plan(plan)
+    except Exception as e:
+        logger.error(f'Could not save weekly plan: {e}', exc_info=True)
+        return func.HttpResponse(
+            json.dumps({'error': 'The plan could not be saved'}),
+            status_code=500,
+            mimetype='application/json'
+        )
+    
+    logger.info('Weekly plan saved')
+    return func.HttpResponse(
+        json.dumps({'status': 'saved', 'weekly_plan': plan}, indent=2),
+        status_code=200,
+        mimetype='application/json'
+    )
 
 
 @app.route(route="health", methods=["GET"], auth_level=func.AuthLevel.FUNCTION)
