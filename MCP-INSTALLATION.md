@@ -43,7 +43,7 @@ $env:PYTHONPATH = "D:\code\trmnl-running-dashboard-api"
 python tests\test_mcp_server.py
 ```
 
-You should see all tests pass ✓
+You should see all tests pass ✓ (Run this file directly as shown: under `pytest`, `test_tool_listing` fails because it needs an async plugin.)
 
 ### Step 3: Configure Claude Desktop
 
@@ -113,6 +113,7 @@ Based on my last 7 days of activities, what should my daily calorie intake be?
 │ Azure Functions  │
 │  /running-data   │
 │  /nutrition-data │
+│  /weekly-plan    │
 └─────────┬────────┘
           │
           │ HTTPS
@@ -156,6 +157,14 @@ Based on my last 7 days of activities, what should my daily calorie intake be?
 - "Based on my last 30 days, how many calories should I eat?"
 - "Am I overtraining? Check my suffer scores"
 - "What's my average weekly mileage?"
+
+### 3. update_weekly_plan
+**What it does:** Replaces the seven-day training plan shown on the display
+**Parameters:** `monday` to `sunday` (all required), a short workout label for each day
+**Returns:** The plan as saved, or the reason it was rejected (the current plan is then kept)
+
+**Example questions:**
+- "Put this week's plan on my dashboard: rest Monday, speed session Tuesday, ..."
 
 ## Troubleshooting
 
@@ -275,7 +284,7 @@ Check Claude Desktop logs if issues occur:
 
 You now have:
 ✅ MCP server that wraps your Azure Function APIs  
-✅ Two tools: running data and nutrition data  
+✅ Three tools: running data, nutrition data and weekly plan updates  
 ✅ Integration with Claude Desktop ready  
 ✅ Comprehensive documentation  
 ✅ Test suite for validation  

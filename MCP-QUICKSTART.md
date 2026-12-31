@@ -75,7 +75,7 @@ Make sure `AZURE_FUNCTION_BASE_URL` and `AZURE_FUNCTION_KEY` are set in the conf
 ### Connection errors
 - Verify your function key is correct
 - Check your Azure Function App is running
-- Ensure endpoints are deployed: `/api/running-data` and `/api/nutrition-data`
+- Ensure endpoints are deployed: `/api/running-data`, `/api/nutrition-data` and `/api/weekly-plan`
 
 ## What You Can Do
 
@@ -92,6 +92,9 @@ Make sure `AZURE_FUNCTION_BASE_URL` and `AZURE_FUNCTION_KEY` are set in the conf
 - See activity type breakdowns
 - Review heart rate data
 - Get pace/speed metrics
+
+### Weekly Plan
+- Replace the seven-day training plan on the display
 
 ## Examples
 

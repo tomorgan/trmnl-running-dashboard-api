@@ -329,12 +329,15 @@ Returns comprehensive activity history and fitness metrics for nutritional plann
 
 **See [NUTRITION-ENDPOINT.md](NUTRITION-ENDPOINT.md) for detailed documentation.**
 
+### `/api/weekly-plan` (POST)
+Replaces the weekly training plan without changing settings or restarting. Once a plan is posted, it is used instead of `WEEKLY_PLAN`. See [WEEKLY-PLAN-ENDPOINT.md](WEEKLY-PLAN-ENDPOINT.md).
+
 ### `/api/health`
 Simple health check endpoint.
 
 ## MCP Server (Claude Desktop Integration)
 
-An MCP (Model Context Protocol) server is included that exposes both API endpoints to Claude Desktop and other MCP clients.
+An MCP (Model Context Protocol) server is included that exposes the running, nutrition and weekly plan endpoints to Claude Desktop and other MCP clients.
 
 **Features:**
 - Chat with Claude about your running progress and training data

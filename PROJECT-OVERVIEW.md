@@ -20,6 +20,8 @@ This project provides a comprehensive running and fitness data API built on Azur
 │  ├─────────────────────┤  │
 │  │ /api/nutrition-data │  │ ← Comprehensive fitness history
 │  ├─────────────────────┤  │
+│  │ /api/weekly-plan    │  │ ← Updates the training plan
+│  ├─────────────────────┤  │
 │  │ /api/health         │  │ ← Health check
 │  └─────────────────────┘  │
 └────────┬──────────────────┘
@@ -53,7 +55,7 @@ This project provides a comprehensive running and fitness data API built on Azur
 
 ### 1. Azure Functions API (Production)
 
-**Three HTTP endpoints:**
+**Four HTTP endpoints:**
 
 #### `/api/running-data`
 - **Purpose**: Weekly running dashboard for TRMNL e-ink display
@@ -70,6 +72,11 @@ This project provides a comprehensive running and fitness data API built on Azur
   - Weekly/daily averages
   - Individual activity details
 - **Use Case**: Nutritional recommendation algorithms
+
+#### `/api/weekly-plan` (POST)
+- **Purpose**: Replace the seven-day training plan on the display
+- **Body**: JSON array of seven days, Monday to Sunday
+- **Storage**: Blob in the app's storage account, with the `WEEKLY_PLAN` setting as a fallback
 
 #### `/api/health`
 - **Purpose**: Health check
@@ -127,7 +134,7 @@ This project provides a comprehensive running and fitness data API built on Azur
 - ✅ Pattern recognition and insights
 - ✅ Weather forecasts for planned workouts
 
-## What You Built
+## Project History
 
 ### Phase 1: Original API (Already in Production)
 - Azure Functions setup
@@ -158,6 +165,16 @@ This project provides a comprehensive running and fitness data API built on Azur
 - `MCP-SERVER.md` - Complete documentation
 - `claude_desktop_config.example.json` - Config template
 - `tests/test_mcp_server.py` - Test suite
+
+### Phase 4: Weekly Plan Updates
+**Files Modified:**
+- `function_app.py` - Added weekly-plan endpoint
+- `mcp_server.py` - Added update_weekly_plan tool
+
+**Files Created:**
+- `plan_store.py` - Plan validation and storage
+- `WEEKLY-PLAN-ENDPOINT.md` - API documentation
+- `tests/test_weekly_plan_endpoint.py`, `tests/test_mcp_weekly_plan.py` - Test suites
 
 ## Use Cases
 
@@ -253,6 +270,7 @@ func azure functionapp publish <your-app-name>
 - **README.md** - Main project documentation
 - **NUTRITION-ENDPOINT.md** - Nutrition API reference
 - **NUTRITION-QUICKSTART.md** - Integration examples
+- **WEEKLY-PLAN-ENDPOINT.md** - Weekly plan API reference
 
 ### MCP Documentation
 - **MCP-INSTALLATION.md** - Setup instructions ⭐ START HERE
@@ -292,7 +310,7 @@ Already working! No changes needed.
 
 ## Benefits
 
-### For You
+### For Runners
 - 📊 Track weekly running progress on e-ink display
 - 🥗 Get AI-powered nutrition recommendations
 - 💬 Chat naturally with Claude about your training
@@ -312,5 +330,6 @@ Already working! No changes needed.
 ✅ **Phase 1**: Azure Functions API - PRODUCTION  
 ✅ **Phase 2**: Nutrition Endpoint - COMPLETE  
 ✅ **Phase 3**: MCP Server - COMPLETE  
+✅ **Phase 4**: Weekly Plan Updates - COMPLETE  
 
 **Ready to deploy and use!**
