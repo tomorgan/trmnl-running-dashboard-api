@@ -6,6 +6,7 @@ Azure Function API that provides running data from Strava for the TRMNL Running 
 
 - 🏃 Fetches weekly running data from Strava API
 - 🥗 Comprehensive nutrition/fitness data endpoint with detailed activity history
+- 🤖 MCP (Model Context Protocol) server for Claude Desktop integration
 - 🌤️ Daily weather forecasts for training plan
 - 📊 Dynamic training schedule based on weeks until event
 - 💬 Daily rotating inspirational quotes
@@ -330,6 +331,23 @@ Returns comprehensive activity history and fitness metrics for nutritional plann
 
 ### `/api/health`
 Simple health check endpoint.
+
+## MCP Server (Claude Desktop Integration)
+
+An MCP (Model Context Protocol) server is included that exposes both API endpoints to Claude Desktop and other MCP clients.
+
+**Features:**
+- Chat with Claude about your running progress and training data
+- Get AI-powered nutrition recommendations based on your activity history
+- Ask questions about your training load, patterns, and recovery needs
+- Natural language access to all your Strava data
+
+**Quick Start:**
+1. Install dependencies: `pip install httpx mcp`
+2. Configure Claude Desktop with your Azure Function credentials
+3. Ask Claude: "Can you get my running data for this week?"
+
+**See [MCP-INSTALLATION.md](MCP-INSTALLATION.md) for setup instructions.**
 
 ## License
 

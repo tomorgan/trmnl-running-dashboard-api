@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "trmnl-running-dashboard": {
+      "command": "python",
+      "args": ["D:\\code\\trmnl-running-dashboard-api\\mcp_server.py"],
+      "env": {
+        "AZURE_FUNCTION_BASE_URL": "https://your-app-name.azurewebsites.net",
+        "AZURE_FUNCTION_KEY": "your-function-key"
+      }
+    }
+  }
+}
